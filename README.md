@@ -1,0 +1,2 @@
+# training
+ein einfacher Trainingsplan
