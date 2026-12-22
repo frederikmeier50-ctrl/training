@@ -209,6 +209,18 @@ th{color:var(--muted);font-weight:600}
  .ph-main .mods{grid-template-columns:1fr}
  @page{size:A4;margin:12mm}
 }
+
+.motbtn{margin-top:14px;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;box-shadow:0 2px 6px rgba(0,17,85,.12)}
+.motbtn:active{transform:scale(.97)}
+#mot{width:min(420px,90vw);margin:auto;border-radius:20px;max-height:none}
+.motbox{padding:26px 22px 20px;text-align:center}
+.motemo{font-size:44px;line-height:1}
+.mottxt{font-size:22px;font-weight:700;color:var(--navy);line-height:1.35;margin:14px 0 22px;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+.motbtns{display:flex;gap:10px;justify-content:center}
+.motbtns button{flex:1}
+@keyframes motpop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+#mot[open] .motbox{animation:motpop .2s ease-out}
+.mottxt.flip{animation:motpop .2s ease-out}
 </style>
 </head>
 <body>
@@ -225,6 +237,7 @@ th{color:var(--muted);font-weight:600}
 <header class="hero">
   <h1>Krafttraining</h1>
   <p>Ganzkörpertraining für zu Hause mit Kurzhanteln (2× 2 kg und 2× 7 kg)</p>
+  <button class="motbtn noprint" id="btnMot">💪 Motivation gefällig?</button>
 </header>
 
 <section id="s-info">
@@ -285,6 +298,11 @@ th{color:var(--muted);font-weight:600}
 </div>
 
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dbody" id="dbody"></div></dialog>
+<dialog id="mot" aria-labelledby="motTxt"><div class="motbox">
+  <div class="motemo" aria-hidden="true">💪</div>
+  <p id="motTxt" class="mottxt"></p>
+  <div class="motbtns"><button class="secondary" id="motNext">Noch einer</button><button class="primary" id="motGo">Los geht's</button></div>
+</div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -591,6 +609,18 @@ function init(){
     ["s-info","s-lib","s-wk"].forEach(id=>io.observe($(id)));}
 }
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",init);
+
+/* ---------- Motivation ---------- */
+const MOT=["Wer rastet, der rostet.","Du schwitzt nicht, du glitzerst.","Schweiss ist nur Fett, das weint.","Die Matte liegt schon da.","Ausfallschritte sind wie Montage: Danach wird's besser.","Du hast nicht keine Zeit. Nur eine Ausrede.","Kurz leiden, lange angeben.","Erst Hanteln, dann Schoggi.","Ächzen ist erlaubt. Aufhören nicht.","Die Hanteln stauben ein. Du nicht.","Muskelkater ist auch eine Art Souvenir."];
+let motLast=-1;
+function motShow(){let i;do{i=Math.floor(Math.random()*MOT.length);}while(i===motLast&&MOT.length>1);motLast=i;
+  const t=$("motTxt");t.textContent=MOT[i];t.classList.remove("flip");void t.offsetWidth;t.classList.add("flip");}
+function motClose(){const d=$("mot");if(d.close)d.close();else d.removeAttribute("open");}
+function motInit(){const d=$("mot");
+  $("btnMot").onclick=()=>{motShow();if(d.showModal)d.showModal();else d.setAttribute("open","");};
+  $("motNext").onclick=motShow;$("motGo").onclick=motClose;
+  d.addEventListener("click",ev=>{if(ev.target===d)motClose();});}
+motInit();
 </script>
 </body>
 </html>
